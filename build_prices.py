@@ -31,9 +31,10 @@ def group(cat, g):
         ext = [{"name": e.get("name"), "value": e.get("value")} for e in (p.get("extendedData") or [])
                if KEEP_EXT.match(e.get("name") or "")]
         p_out.append({"productId": p.get("productId"), "name": p.get("name"), "cleanName": p.get("cleanName"),
-                      "imageUrl": p.get("imageUrl"), "extendedData": ext})
+                      "imageUrl": p.get("imageUrl"), "url": p.get("url"), "extendedData": ext})
     q_out = [{"productId": q.get("productId"), "subTypeName": q.get("subTypeName"),
-              "marketPrice": q.get("marketPrice")} for q in prices]
+              "marketPrice": q.get("marketPrice"), "lowPrice": q.get("lowPrice"),
+              "highPrice": q.get("highPrice")} for q in prices]
     return {"groupId": gid, "name": g.get("name"), "publishedOn": g.get("publishedOn"),
             "products": p_out, "prices": q_out}
 
