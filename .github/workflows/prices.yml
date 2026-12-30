@@ -1,0 +1,24 @@
+name: Daily prices
+on:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the price file
+        run: python build_prices.py prices.json.gz
+      - name: Publish it as the "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view latest >/dev/null 2>&1 || gh release create latest --title "Latest prices" --notes "Rebuilt daily from tcgcsv.com."
+          gh release upload latest prices.json.gz --clobber
